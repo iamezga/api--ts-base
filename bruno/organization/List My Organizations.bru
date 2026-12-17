@@ -1,0 +1,14 @@
+meta {
+  name: List My Organizations
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/v1/private/organization/mine
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

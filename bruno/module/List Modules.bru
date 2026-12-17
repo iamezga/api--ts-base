@@ -1,0 +1,15 @@
+meta {
+  name: List Modules
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/private/module
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,14 @@
+meta {
+  name: Delete User
+  type: http
+  seq: 5
+}
+delete {
+  url: {{baseUrl}}/api/v1/private/user/{{userId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

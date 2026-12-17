@@ -1,0 +1,14 @@
+meta {
+  name: Get Role
+  type: http
+  seq: 3
+}
+get {
+  url: {{baseUrl}}/api/v1/private/role/{{roleId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

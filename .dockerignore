@@ -1,0 +1,13 @@
+node_modules
+dist
+.env*
+coverage
+*.rdb
+*.log
+.DS_Store
+docs/
+bruno/
+.github/
+.husky/
+.vscode/
+*.tsbuildinfo

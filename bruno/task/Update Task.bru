@@ -1,0 +1,21 @@
+meta {
+  name: Update Task
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/private/task/{{taskId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "status": "IN_PROGRESS"
+  }
+}

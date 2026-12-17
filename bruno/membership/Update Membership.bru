@@ -1,0 +1,27 @@
+meta {
+  name: Update Membership
+  type: http
+  seq: 11
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/private/membership/{{membershipId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "status": "active",
+    "permissions": [
+      {
+        "key": "membership.update",
+        "disabled": true
+      }
+    ]
+  }
+}

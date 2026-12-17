@@ -1,0 +1,15 @@
+meta {
+  name: List Sessions
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/v1/private/auth/sessions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Get Audit Event
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/private/audit/{{auditId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

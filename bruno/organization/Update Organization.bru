@@ -1,0 +1,20 @@
+meta {
+  name: Update Organization
+  type: http
+  seq: 4
+}
+patch {
+  url: {{baseUrl}}/api/v1/private/organization/{{organizationId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "Updated Bruno Organization"
+  }
+}

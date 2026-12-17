@@ -1,0 +1,29 @@
+meta {
+  name: Update Profile
+  type: http
+  seq: 14
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/private/auth/profile
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "Jane",
+    "surname": "Doe",
+    "config": {
+      "theme": {
+        "darkMode": true,
+        "primaryColor": "#0f766e",
+        "fontSize": "medium"
+      }
+    }
+  }
+}

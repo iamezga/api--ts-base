@@ -1,0 +1,23 @@
+meta {
+  name: Create Membership
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/private/membership
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "userId": "{{userId}}",
+    "organizationId": "{{organizationId}}",
+    "roleId": "{{roleId}}"
+  }
+}

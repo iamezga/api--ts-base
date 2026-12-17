@@ -1,0 +1,32 @@
+{
+	"compilerOptions": {
+		"target": "ESNext",
+		"module": "nodenext",
+		"lib": ["ESNext"],
+		"sourceMap": true,
+		"outDir": "dist",
+		"rootDir": "src",
+		"removeComments": false,
+		"importHelpers": true,
+		"strict": true,
+		"esModuleInterop": true,
+		"skipLibCheck": true,
+		"types": ["node", "vitest/globals"],
+		"forceConsistentCasingInFileNames": true,
+		"moduleResolution": "nodenext",
+		"inlineSources": true,
+		"sourceRoot": "/",
+		"paths": {
+			"@/*": ["./src/*"]
+		}
+	},
+	"include": ["src/**/*.ts"],
+	"exclude": [
+		"node_modules",
+		"dist",
+		"coverage",
+		"src/**/*.test.ts",
+		"src/**/*.vitest.test.ts",
+		"src/setupTests.vitest.ts"
+	]
+}

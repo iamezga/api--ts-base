@@ -1,0 +1,15 @@
+meta {
+  name: Select Membership
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/private/membership/select/{{membershipId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

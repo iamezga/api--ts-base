@@ -1,0 +1,209 @@
+generator client {
+  provider   = "prisma-client"
+  output     = "../src/generated/prisma"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+model Organization {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  address   String?
+  email     String?
+  phone     String?
+  config    Json     @default("{}")
+  timezone  String   @default("UTC")
+  slug      String   @unique
+
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt DateTime? @db.Timestamptz(6)
+
+  roles      Role[]
+  members    Membership[]
+  tasks      Task[]
+}
+
+model Task {
+  id             String     @id @default(uuid()) @db.Uuid
+  organizationId String     @db.Uuid
+  title          String
+  description    String?
+  status         TaskStatus @default(PENDING)
+  dueDate        DateTime?  @db.Timestamptz(6)
+
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt DateTime? @db.Timestamptz(6)
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId])
+  @@index([organizationId, status])
+}
+
+model Module {
+  id     String  @id @default(uuid()) @db.Uuid
+  key    String  @unique
+  label  String
+  active Boolean @default(true)
+
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt DateTime? @db.Timestamptz(6)
+
+  permissions Permission[]
+}
+
+model Permission {
+  id          String   @id @default(uuid()) @db.Uuid
+  key         String   @unique
+  label       String
+  description String?
+  scope       String   @default("GLOBAL")
+  moduleId    String?  @db.Uuid
+  config      Json     @default("{}")
+  active      Boolean  @default(true)
+
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt DateTime? @db.Timestamptz(6)
+
+  module          Module?          @relation(fields: [moduleId], references: [id])
+  rolePermissions RolePermission[]
+}
+
+model Role {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @db.Uuid
+  name           String
+  label          String
+  description    String?
+  active         Boolean  @default(true)
+  config         Json     @default("{}")
+
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt DateTime? @db.Timestamptz(6)
+
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  permissions  RolePermission[]
+  members      Membership[]
+
+  @@unique([organizationId, name])
+}
+
+model RolePermission {
+  roleId       String   @db.Uuid
+  permissionId String   @db.Uuid
+  config       Json     @default("{}")
+  assignedAt   DateTime @default(now()) @db.Timestamptz(6)
+
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  deletedAt DateTime? @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+
+  permission Permission @relation(fields: [permissionId], references: [id])
+  role       Role       @relation(fields: [roleId], references: [id])
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+}
+
+model User {
+  id           String  @id @default(uuid()) @db.Uuid
+  name         String
+  surname      String?
+  email        String  @unique
+  passwordHash String
+  status       String  @default("pending")
+  config       Json    @default("{}")
+
+  lastLogin       DateTime? @db.Timestamptz(6)
+  emailVerifiedAt DateTime? @db.Timestamptz(6)
+  createdAt       DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt       DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt       DateTime? @db.Timestamptz(6)
+
+  memberships Membership[]
+}
+
+model Membership {
+  id             String    @id @default(uuid()) @db.Uuid
+  userId         String    @db.Uuid
+  organizationId String    @db.Uuid
+  roleId         String    @db.Uuid
+  status         String    @default("pending")
+  isOwner        Boolean   @default(false)
+  config         Json      @default("{}")
+  invitedAt      DateTime? @db.Timestamptz(6)
+  joinedAt       DateTime? @db.Timestamptz(6)
+
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt DateTime? @db.Timestamptz(6)
+
+  user         User         @relation(fields: [userId], references: [id])
+  organization Organization @relation(fields: [organizationId], references: [id])
+  role         Role         @relation(fields: [roleId], references: [id])
+
+  @@unique([userId, organizationId]) // Un usuario no puede estar dos veces en el mismo tenant
+  @@index([organizationId])
+}
+
+model Audit {
+  id        String   @id @default(uuid()) @db.Uuid
+  action    String
+  jobId     String
+  timestamp DateTime @db.Timestamptz(6)
+  user      Json
+  resource  Json
+  payload   Json?
+  ip        String?
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([timestamp])
+  @@index([jobId])
+}
+
+model SagaInstance {
+  id        String     @id @default(uuid()) @db.Uuid
+  type      String
+  status    String     @default("pending")
+  context   Json       @default("{}")
+  createdAt DateTime   @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime   @updatedAt @db.Timestamptz(6)
+  steps     SagaStep[]
+
+  @@index([status])
+  @@index([status, updatedAt])
+}
+
+model SagaStep {
+  id           String   @id @default(uuid()) @db.Uuid
+  sagaId       String   @db.Uuid
+  name         String
+  status       String   @default("pending")
+  payload      Json?
+  attempts     Int      @default(0)
+  lastError    String?
+  compensation Json?
+  createdAt    DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(6)
+
+  saga SagaInstance @relation(fields: [sagaId], references: [id], onDelete: Cascade)
+
+  @@unique([sagaId, name])
+  @@index([status])
+  @@index([sagaId, status])
+}

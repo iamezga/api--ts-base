@@ -1,0 +1,15 @@
+meta {
+  name: Revoke Other Sessions
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/v1/private/auth/sessions/revoke-others
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

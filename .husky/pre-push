@@ -1,0 +1,20 @@
+#!/usr/bin/env sh
+
+echo "Running pre-push hooks (linting and type-checking)..."
+
+# Execute Eslint
+npx eslint "{src,test}/**/*.ts" || {
+  echo "ESLint found linting errors. Please review and fix them."
+  echo "You can try 'npm run lint:fix' to attempt automatic fixes."
+  exit 1
+}
+
+# Type-check src/ only
+npx tsc --noEmit -p tsconfig.json || {
+  echo "Type errors found in src/. Please fix them before pushing."
+  exit 1
+}
+
+echo "Pre-push hooks finished successfully. Pushing..."
+
+exit 0

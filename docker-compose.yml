@@ -1,0 +1,131 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: api
+      POSTGRES_USER: api
+      POSTGRES_PASSWORD: api
+    ports:
+      # Host ports are configurable to avoid collisions with locally
+      # installed services (e.g. a native PostgreSQL on 5432).
+      - '${POSTGRES_HOST_PORT:-5433}:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U api -d api']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mongo:
+    image: mongo:7.0
+    ports:
+      - '${MONGO_HOST_PORT:-27018}:27017'
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test:
+        ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7.4-alpine
+    ports:
+      - '${REDIS_HOST_PORT:-6380}:6379'
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build:
+      context: .
+      target: migration
+    env_file:
+      - .env
+    environment:
+      POSTGRES_URL: postgresql://api:api@postgres:5432/api?schema=public
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    profiles: ['api']
+    build:
+      context: .
+      target: runtime
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      POSTGRES_URL: postgresql://api:api@postgres:5432/api?schema=public
+      MONGO_URL: mongodb://mongo:27017
+      MONGO_DB_NAME: api
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      DATABASE_PROVIDERS: mongo,postgres,redis
+      AUDIT_PROVIDER: mongo
+      QUEUE_PROVIDER: bullmq
+    command: ['node', 'dist/index.js']
+    ports:
+      - '5000:5000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:5000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  worker:
+    profiles: ['worker']
+    build:
+      context: .
+      target: runtime
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      POSTGRES_URL: postgresql://api:api@postgres:5432/api?schema=public
+      MONGO_URL: mongodb://mongo:27017
+      MONGO_DB_NAME: api
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      DATABASE_PROVIDERS: mongo,postgres,redis
+      AUDIT_PROVIDER: mongo
+      QUEUE_PROVIDER: bullmq
+    command: ['node', 'dist/worker.js', 'emails', 'maintenance']
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres-data:
+  mongo-data:
+  redis-data:

@@ -1,0 +1,21 @@
+meta {
+  name: Revoke Session
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/v1/private/auth/sessions/revoke
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "sessionId": "replace-with-session-id"
+  }
+}
