@@ -1,4 +1,4 @@
-import { BadRequestError, NotFoundError } from '@/errors'
+import { NotFoundError } from '@/errors'
 import { assertTenantScope } from '@/lib/assertTenantScope'
 import { UseCase } from '@/lib/UseCase'
 import { DependencyContainer } from '@/types/core/dependencyContainer'
@@ -33,8 +33,7 @@ export class OrganizationUpdateUseCase extends UseCase<OrganizationUpdateJobInte
 	public async run(
 		job: OrganizationUpdateJobInterface
 	): Promise<UseCaseResponseInterface<Organization>> {
-		const { id, name, slug, email, phone, address, timezone, config } =
-			job.getData()
+		const { id, name, email, phone, address, timezone, config } = job.getData()
 		assertTenantScope(job, id)
 
 		const orgRepo = this.container.repositoryManager.get('organization')
@@ -44,17 +43,9 @@ export class OrganizationUpdateUseCase extends UseCase<OrganizationUpdateJobInte
 			throw new NotFoundError(`Organization with ID '${id}' not found`)
 		}
 
-		if (slug && slug !== existing.slug) {
-			const taken = await orgRepo.findBySlug(slug)
-			if (taken) {
-				throw new BadRequestError('Organization slug already in use')
-			}
-		}
-
 		const updateFields: OrganizationUpdateInput = Object.fromEntries(
 			Object.entries({
 				name,
-				slug,
 				email,
 				phone,
 				address,

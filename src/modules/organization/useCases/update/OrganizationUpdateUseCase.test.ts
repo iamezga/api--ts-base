@@ -1,4 +1,4 @@
-import { BadRequestError, NotFoundError } from '../../../../errors'
+import { NotFoundError } from '../../../../errors'
 import { DependencyContainer } from '../../../../types/core/dependencyContainer'
 import { vi } from 'vitest'
 import { OrganizationUpdateJobInterface } from './OrganizationUpdateJobInterface'
@@ -111,36 +111,17 @@ describe('OrganizationUpdateUseCase', () => {
 		).rejects.toThrow(NotFoundError)
 	})
 
-	it('throws BadRequestError when slug is already in use', async () => {
+	it('ignores slug updates — the slug is system-managed and immutable', async () => {
 		orgRepo.findById.mockResolvedValue(mockOrg)
-		orgRepo.findBySlug.mockResolvedValue({
-			...mockOrg,
-			id: 'other-org',
-			slug: 'taken'
-		})
-
-		await expect(
-			new OrganizationUpdateUseCase(makeContainer()).run(
-				makeJob({ id: 'org-1', slug: 'taken' })
-			)
-		).rejects.toThrow(BadRequestError)
-	})
-
-	it('updates the slug when the new one is not taken', async () => {
-		const updated = { ...mockOrg, slug: 'new-slug' }
-		orgRepo.findById.mockResolvedValue(mockOrg)
-		orgRepo.findBySlug.mockResolvedValue(null)
-		orgRepo.update.mockResolvedValue(updated)
+		orgRepo.update.mockResolvedValue(mockOrg)
 
 		const result = await new OrganizationUpdateUseCase(makeContainer()).run(
 			makeJob({ id: 'org-1', slug: 'new-slug' })
 		)
 
-		expect(orgRepo.findBySlug).toHaveBeenCalledWith('new-slug')
-		expect(orgRepo.update).toHaveBeenCalledWith('org-1', {
-			slug: 'new-slug'
-		})
-		expect(result.data).toEqual(updated)
+		expect(orgRepo.findBySlug).not.toHaveBeenCalled()
+		expect(orgRepo.update).toHaveBeenCalledWith('org-1', {})
+		expect(result.data.slug).toBe('test-org')
 	})
 
 	it('throws ForbiddenError when a TENANT user updates another org', async () => {

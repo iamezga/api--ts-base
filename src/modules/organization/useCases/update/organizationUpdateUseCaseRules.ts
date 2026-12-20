@@ -12,13 +12,6 @@ export const organizationUpdateUseCaseRules: UseCaseRules = {
 			trim: true,
 			optional: true
 		},
-		slug: {
-			type: 'string',
-			empty: false,
-			trim: true,
-			optional: true,
-			pattern: /^[a-z0-9-]+$/
-		},
 		email: {
 			type: 'email',
 			optional: true,
