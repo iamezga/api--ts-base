@@ -5,17 +5,17 @@
  * keep permission keys in sync with the seeded permission catalog.
  */
 export interface TenantRoleTemplate {
-	name: string
+	key: string
 	label: string
 	description: string
 	permissionKeys: readonly string[]
 }
 
-export const TENANT_OWNER_ROLE_NAME = 'admin'
+export const TENANT_OWNER_ROLE_KEY = 'admin'
 
 export const TENANT_ROLE_TEMPLATES: readonly TenantRoleTemplate[] = [
 	{
-		name: TENANT_OWNER_ROLE_NAME,
+		key: TENANT_OWNER_ROLE_KEY,
 		label: 'Administrator',
 		description: 'Manages the organization, users, and roles.',
 		permissionKeys: [
@@ -50,7 +50,7 @@ export const TENANT_ROLE_TEMPLATES: readonly TenantRoleTemplate[] = [
 		]
 	},
 	{
-		name: 'editor',
+		key: 'editor',
 		label: 'Editor',
 		description: 'Can create and manage content.',
 		permissionKeys: [
@@ -72,7 +72,7 @@ export const TENANT_ROLE_TEMPLATES: readonly TenantRoleTemplate[] = [
 		]
 	},
 	{
-		name: 'viewer',
+		key: 'viewer',
 		label: 'Viewer',
 		description: 'Has read-only access to content.',
 		permissionKeys: [

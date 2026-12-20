@@ -11,7 +11,7 @@ const makeMembership = (overrides?: Partial<Membership>): Membership =>
 		id: 'membership-1',
 		userId: 'user-1',
 		organization: { id: 'org-1', name: 'Org' },
-		role: { id: 'role-1', name: 'admin', label: 'Admin' },
+		role: { id: 'role-1', key: 'admin', label: 'Admin' },
 		status: 'active',
 		isOwner: true,
 		config: {},
@@ -117,7 +117,7 @@ describe('syncSessionMemberships', () => {
 						name: 'Org',
 						timezone: 'UTC'
 					},
-					role: { id: 'r', name: 'r', label: 'R' },
+					role: { id: 'r', key: 'r', label: 'R' },
 					permissions: {},
 					selectedAt: 123
 				}
@@ -147,7 +147,7 @@ describe('syncSessionMemberships', () => {
 						name: 'Org',
 						timezone: 'UTC'
 					},
-					role: { id: 'r', name: 'r', label: 'R' },
+					role: { id: 'r', key: 'r', label: 'R' },
 					permissions: {},
 					selectedAt: 42
 				}
@@ -190,7 +190,7 @@ describe('syncSessionMemberships', () => {
 						name: 'OrgX',
 						timezone: 'UTC'
 					},
-					role: { id: 'r', name: 'r', label: 'R' },
+					role: { id: 'r', key: 'r', label: 'R' },
 					permissions: {},
 					selectedAt: 7
 				}

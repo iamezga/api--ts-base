@@ -4,10 +4,10 @@ import { createContainerMock, createLoggerMock } from '@/test-utils/mocks'
 import { OrganizationRepository } from './OrganizationRepository'
 
 vi.mock('@/modules/role/entities/tenantRoleTemplates', () => ({
-	TENANT_OWNER_ROLE_NAME: 'admin',
+	TENANT_OWNER_ROLE_KEY: 'admin',
 	TENANT_ROLE_TEMPLATES: [
 		{
-			name: 'editor',
+			key: 'editor',
 			label: 'Editor',
 			description: 'Can create and manage content.',
 			permissionKeys: ['task.get']

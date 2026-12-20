@@ -36,7 +36,7 @@ describe('MembershipListUseCase', () => {
 					},
 					role: {
 						id: 'role-1',
-						name: 'admin',
+						key: 'admin',
 						label: 'Admin'
 					},
 					permissions: { 'membership.list': {} }

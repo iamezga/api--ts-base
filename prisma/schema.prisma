@@ -85,7 +85,7 @@ model Permission {
 model Role {
   id             String   @id @default(uuid()) @db.Uuid
   organizationId String   @db.Uuid
-  name           String
+  key            String
   label          String
   description    String?
   active         Boolean  @default(true)
@@ -99,7 +99,7 @@ model Role {
   permissions  RolePermission[]
   members      Membership[]
 
-  @@unique([organizationId, name])
+  @@unique([organizationId, key])
 }
 
 model RolePermission {

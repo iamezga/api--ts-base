@@ -37,7 +37,7 @@ describe('TaskListUseCase', () => {
 					},
 					role: {
 						id: 'role-1',
-						name: 'admin',
+						key: 'admin',
 						label: 'Admin'
 					},
 					permissions: { 'task.list': {} }

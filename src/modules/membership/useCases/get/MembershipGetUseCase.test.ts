@@ -35,7 +35,7 @@ describe('MembershipGetUseCase', () => {
 					},
 					role: {
 						id: 'role-1',
-						name: 'admin',
+						key: 'admin',
 						label: 'Admin'
 					},
 					permissions: { 'membership.get': {} }
@@ -53,7 +53,7 @@ describe('MembershipGetUseCase', () => {
 		},
 		role: {
 			id: 'role-1',
-			name: 'admin',
+			key: 'admin',
 			label: 'Admin'
 		},
 		status: 'active',

@@ -35,7 +35,7 @@ const userAuthDetailsInclude = {
 				}
 			},
 			role: {
-				select: { id: true, name: true, label: true }
+				select: { id: true, key: true, label: true }
 			}
 		}
 	}

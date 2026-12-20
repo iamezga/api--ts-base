@@ -41,7 +41,7 @@ describe('TaskUpdateUseCase', () => {
 					},
 					role: {
 						id: 'role-1',
-						name: 'admin',
+						key: 'admin',
 						label: 'Admin'
 					},
 					permissions: { 'task.update': {} }

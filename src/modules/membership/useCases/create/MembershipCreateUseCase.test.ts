@@ -60,7 +60,7 @@ describe('MembershipCreateUseCase', () => {
 					},
 					role: {
 						id: 'role-abc',
-						name: 'owner',
+						key: 'owner',
 						label: 'Owner'
 					},
 					permissions: {
@@ -90,7 +90,7 @@ describe('MembershipCreateUseCase', () => {
 	const mockRole = {
 		id: 'role-123',
 		organizationId: 'org-123',
-		name: 'admin',
+		key: 'admin',
 		label: 'Administrator',
 		description: 'Full access administrator role',
 		active: true,
@@ -105,7 +105,7 @@ describe('MembershipCreateUseCase', () => {
 		organization: mockOrganization,
 		role: {
 			id: mockRole.id,
-			name: mockRole.name,
+			key: mockRole.key,
 			label: mockRole.label
 		},
 		status: 'active',

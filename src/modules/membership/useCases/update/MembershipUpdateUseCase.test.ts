@@ -54,7 +54,7 @@ describe('MembershipUpdateUseCase', () => {
 					},
 					role: {
 						id: 'role-admin',
-						name: 'admin',
+						key: 'admin',
 						label: 'Admin'
 					}
 				}
@@ -230,7 +230,7 @@ describe('MembershipUpdateUseCase', () => {
 			id: 'member-2',
 			role: {
 				id: 'role-viewer',
-				name: 'viewer',
+				key: 'viewer',
 				label: 'Viewer'
 			}
 		})
@@ -251,7 +251,7 @@ describe('MembershipUpdateUseCase', () => {
 				id: 'member-2',
 				role: {
 					id: 'role-admin',
-					name: 'admin',
+					key: 'admin',
 					label: 'Admin'
 				},
 				permissions: { 'membership.update': {} }

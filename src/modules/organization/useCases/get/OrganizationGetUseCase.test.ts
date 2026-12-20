@@ -33,7 +33,7 @@ describe('OrganizationGetUseCase', () => {
 					},
 					role: {
 						id: 'role-1',
-						name: 'admin',
+						key: 'admin',
 						label: 'Admin'
 					},
 					permissions: { 'organization.get': {} }
@@ -105,7 +105,7 @@ describe('OrganizationGetUseCase', () => {
 					},
 					role: {
 						id: 'role-1',
-						name: 'admin',
+						key: 'admin',
 						label: 'Admin'
 					},
 					permissions: {}

@@ -254,8 +254,7 @@ export class RoleRepository implements RoleRepositoryInterface {
 		const where: Prisma.RoleWhereInput = { deletedAt: null }
 		if (!filters.includeInactive) where.active = true
 		if (filters.organizationId) where.organizationId = filters.organizationId
-		if (filters.name)
-			where.name = { contains: filters.name, mode: 'insensitive' }
+		if (filters.key) where.key = { contains: filters.key, mode: 'insensitive' }
 
 		const totalItems = await this.db.role.count({ where })
 		const records = await this.db.role.findMany({
@@ -300,15 +299,15 @@ export class RoleRepository implements RoleRepositoryInterface {
 	}
 
 	/**
-	 * Finds a role by its name within a specific organization (or globally if organizationId is null).
-	 * @param {string} name - The unique name of the role.
+	 * Finds a role by its key within a specific organization (or globally if organizationId is null).
+	 * @param {string} key - The unique key of the role.
 	 * @param {string | null} organizationId - The ID of the organization or null for global roles.
 	 * @returns {Promise<Role | null>} The role entity or null if not found.
 	 */
-	async findByName(name: string, organizationId: string): Promise<Role | null> {
+	async findByKey(key: string, organizationId: string): Promise<Role | null> {
 		const prismaRole = await this.db.role.findFirst({
 			where: {
-				name,
+				key,
 				organizationId,
 				deletedAt: null
 			}

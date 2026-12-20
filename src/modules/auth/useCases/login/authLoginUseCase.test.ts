@@ -168,7 +168,7 @@ describe('AuthLoginUseCase', () => {
 						name: 'Org 1',
 						timezone: 'UTC'
 					},
-					role: { id: 'r1', name: 'Role 1', label: 'Admin' },
+					role: { id: 'r1', key: 'Role 1', label: 'Admin' },
 					status: 'active',
 					isOwner: false,
 					deletedAt: null
@@ -180,7 +180,7 @@ describe('AuthLoginUseCase', () => {
 						name: 'Org 2',
 						timezone: 'UTC'
 					},
-					role: { id: 'r2', name: 'Role 2', label: 'User' },
+					role: { id: 'r2', key: 'Role 2', label: 'User' },
 					status: 'pending',
 					isOwner: false,
 					deletedAt: null
@@ -192,7 +192,7 @@ describe('AuthLoginUseCase', () => {
 						name: 'Org 3',
 						timezone: 'UTC'
 					},
-					role: { id: 'r3', name: 'Role 3', label: 'Guest' },
+					role: { id: 'r3', key: 'Role 3', label: 'Guest' },
 					status: 'active',
 					isOwner: true,
 					deletedAt: new Date()
@@ -213,7 +213,7 @@ describe('AuthLoginUseCase', () => {
 				name: 'Org 1',
 				timezone: 'UTC'
 			},
-			role: { id: 'r1', name: 'Role 1', label: 'Admin' },
+			role: { id: 'r1', key: 'Role 1', label: 'Admin' },
 			status: 'active',
 			isOwner: false
 		})
@@ -287,7 +287,7 @@ describe('AuthLoginUseCase', () => {
 						name: 'Org 1',
 						timezone: 'UTC'
 					},
-					role: { id: 'r1', name: 'member', label: 'Member' },
+					role: { id: 'r1', key: 'member', label: 'Member' },
 					status: 'active',
 					isOwner: false,
 					deletedAt: null
@@ -299,7 +299,7 @@ describe('AuthLoginUseCase', () => {
 						name: 'Org 2',
 						timezone: 'UTC'
 					},
-					role: { id: 'r2', name: 'owner', label: 'Owner' },
+					role: { id: 'r2', key: 'owner', label: 'Owner' },
 					status: 'active',
 					isOwner: true,
 					deletedAt: null
@@ -350,7 +350,7 @@ describe('AuthLoginUseCase', () => {
 						name: 'Org 1',
 						timezone: 'UTC'
 					},
-					role: { id: 'r1', name: 'member', label: 'Member' },
+					role: { id: 'r1', key: 'member', label: 'Member' },
 					status: 'pending',
 					isOwner: false,
 					deletedAt: null

@@ -33,7 +33,7 @@ describe('RoleGetUseCase', () => {
 					},
 					role: {
 						id: 'role-1',
-						name: 'admin',
+						key: 'admin',
 						label: 'Admin'
 					},
 					permissions: { 'role.get': {} }
@@ -45,7 +45,7 @@ describe('RoleGetUseCase', () => {
 	const mockRole = {
 		id: 'role-1',
 		organizationId: 'org-1',
-		name: 'admin',
+		key: 'admin',
 		label: 'Admin',
 		description: null,
 		active: true,

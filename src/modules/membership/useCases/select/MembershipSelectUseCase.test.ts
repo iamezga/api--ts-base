@@ -132,7 +132,7 @@ describe('MembershipSelectUseCase', () => {
 			id: 'membership-1',
 			status: 'active',
 			organization: { id: 'org-1', name: 'Org' },
-			role: { id: 'role-1', name: 'Admin' }
+			role: { id: 'role-1', key: 'Admin' }
 		}
 
 		membershipRepository.findByIdAnyStatus.mockResolvedValue(membership)

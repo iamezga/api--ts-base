@@ -33,7 +33,7 @@ describe('OrganizationUpdateUseCase', () => {
 					},
 					role: {
 						id: 'role-1',
-						name: 'admin',
+						key: 'admin',
 						label: 'Admin'
 					},
 					permissions: { 'organization.update': {} }
@@ -139,7 +139,7 @@ describe('OrganizationUpdateUseCase', () => {
 					},
 					role: {
 						id: 'role-1',
-						name: 'admin',
+						key: 'admin',
 						label: 'Admin'
 					},
 					permissions: {}

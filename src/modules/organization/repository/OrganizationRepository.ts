@@ -1,7 +1,7 @@
 import { Prisma } from '@/generated/prisma/client'
 import { DatabaseClientsMap } from '@/infrastructure/databaseManager'
 import {
-	TENANT_OWNER_ROLE_NAME,
+	TENANT_OWNER_ROLE_KEY,
 	TENANT_ROLE_TEMPLATES
 } from '@/modules/role/entities/tenantRoleTemplates'
 import { DependencyContainer } from '@/types/core/dependencyContainer'
@@ -109,13 +109,13 @@ export class OrganizationRepository implements OrganizationRepositoryInterface {
 				const role = await transaction.role.create({
 					data: {
 						organizationId: organization.id,
-						name: template.name,
+						key: template.key,
 						label: template.label,
 						description: template.description,
 						active: true
 					}
 				})
-				if (template.name === TENANT_OWNER_ROLE_NAME) {
+				if (template.key === TENANT_OWNER_ROLE_KEY) {
 					ownerRoleId = role.id
 				}
 				const rolePermissions = template.permissionKeys

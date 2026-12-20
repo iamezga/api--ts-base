@@ -31,12 +31,12 @@ export class RoleListUseCase extends UseCase<RoleListJobInterface> {
 	public async run(
 		job: RoleListJobInterface
 	): Promise<UseCaseResponseInterface<PaginatedResponse<Role>>> {
-		const { page, limit, sortBy, sortOrder, name } = job.getData()
+		const { page, limit, sortBy, sortOrder, key } = job.getData()
 		const organizationId = job.getUser().membership!.organization.id
 		assertTenantScope(job, organizationId)
 
 		const pagination = normalizePagination({ page, limit, sortBy, sortOrder })
-		const filters = { organizationId, name }
+		const filters = { organizationId, key }
 
 		const result = await this.container.repositoryManager
 			.get('role')

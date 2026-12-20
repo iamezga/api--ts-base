@@ -52,7 +52,7 @@ describe('OrganizationMineUseCase', () => {
 		},
 		role: {
 			id: 'role-1',
-			name: 'member',
+			key: 'member',
 			label: 'Member'
 		},
 		status: 'active',

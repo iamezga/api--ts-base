@@ -40,7 +40,7 @@ describe('UserDeleteUseCase', () => {
 					},
 					role: {
 						id: 'role-1',
-						name: 'admin',
+						key: 'admin',
 						label: 'Admin'
 					},
 					permissions: { 'user.delete': {} }

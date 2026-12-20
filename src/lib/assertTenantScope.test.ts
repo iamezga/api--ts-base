@@ -12,7 +12,7 @@ const makeJob = (orgId: string | null): JobInterface =>
 						organization: { id: orgId },
 						role: {
 							id: 'role-id',
-							name: 'role',
+							key: 'role',
 							label: 'Role'
 						},
 						permissions: {}

@@ -335,7 +335,7 @@ describe('authMiddleware', () => {
 					name: 'Org',
 					timezone: 'UTC'
 				},
-				role: { id: 'r1', name: 'admin', label: 'Admin' },
+				role: { id: 'r1', key: 'admin', label: 'Admin' },
 				selectedAt: Date.now()
 			}
 		})
@@ -372,7 +372,7 @@ describe('authMiddleware', () => {
 				name: 'Org',
 				timezone: 'UTC'
 			},
-			role: { id: 'r1', name: 'admin', label: 'Admin' },
+			role: { id: 'r1', key: 'admin', label: 'Admin' },
 			status: 'suspended',
 			permissions: {},
 			selectedAt: Date.now()

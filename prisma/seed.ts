@@ -433,9 +433,9 @@ async function main(): Promise<void> {
 		for (const template of TENANT_ROLE_TEMPLATES) {
 			const role = await prisma.role.upsert({
 				where: {
-					organizationId_name: {
+					organizationId_key: {
 						organizationId: org.id,
-						name: template.name
+						key: template.key
 					}
 				},
 				update: {
@@ -446,13 +446,13 @@ async function main(): Promise<void> {
 				},
 				create: {
 					organizationId: org.id,
-					name: template.name,
+					key: template.key,
 					label: template.label,
 					description: template.description,
 					active: true
 				}
 			})
-			tenantRoles[org.id][template.name] = role
+			tenantRoles[org.id][template.key] = role
 			await prisma.rolePermission.createMany({
 				data: template.permissionKeys.map(key => ({
 					roleId: role.id,
@@ -461,7 +461,7 @@ async function main(): Promise<void> {
 				skipDuplicates: true
 			})
 			console.log(
-				`Role created for ${org.name}: ${role.name} (${template.permissionKeys.length} permissions)`
+				`Role created for ${org.name}: ${role.key} (${template.permissionKeys.length} permissions)`
 			)
 		}
 	}
@@ -625,7 +625,7 @@ async function main(): Promise<void> {
 			}
 		})
 		console.log(
-			`Admin user and membership created for ${org.name}: admin@${orgSuffix}.com (Role: ${roles.admin.name})`
+			`Admin user and membership created for ${org.name}: admin@${orgSuffix}.com (Role: ${roles.admin.key})`
 		)
 
 		// Editor
@@ -696,7 +696,7 @@ async function main(): Promise<void> {
 			}
 		})
 		console.log(
-			`Editor user and membership created for ${org.name}: editor@${orgSuffix}.com (Role: ${roles.editor.name})`
+			`Editor user and membership created for ${org.name}: editor@${orgSuffix}.com (Role: ${roles.editor.key})`
 		)
 
 		// Viewer
@@ -731,7 +731,7 @@ async function main(): Promise<void> {
 			}
 		})
 		console.log(
-			`Viewer user and membership created for ${org.name}: viewer@${orgSuffix}.com (Role: ${roles.viewer.name})`
+			`Viewer user and membership created for ${org.name}: viewer@${orgSuffix}.com (Role: ${roles.viewer.key})`
 		)
 	}
 

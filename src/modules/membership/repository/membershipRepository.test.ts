@@ -23,7 +23,7 @@ describe('MembershipRepository', () => {
 		id: 'm1',
 		userId: 'u1',
 		organization: { id: 'o1', name: 'Org1', timezone: 'UTC' },
-		role: { id: 'r1', name: 'admin', label: 'Admin' },
+		role: { id: 'r1', key: 'admin', label: 'Admin' },
 		status: 'active',
 		isOwner: true,
 		config: { foo: 'bar' },
@@ -39,7 +39,7 @@ describe('MembershipRepository', () => {
 			select: { id: true, name: true, timezone: true }
 		},
 		role: {
-			select: { id: true, name: true, label: true }
+			select: { id: true, key: true, label: true }
 		}
 	}
 
@@ -81,7 +81,7 @@ describe('MembershipRepository', () => {
 				name: 'Org1',
 				timezone: 'UTC'
 			},
-			role: { id: 'r1', name: 'admin', label: 'Admin' },
+			role: { id: 'r1', key: 'admin', label: 'Admin' },
 			status: 'active',
 			isOwner: true
 		})
@@ -136,7 +136,7 @@ describe('MembershipRepository', () => {
 			{
 				id: 'm2',
 				organization: { id: 'o2', name: 'Org2', timezone: 'UTC' },
-				role: { id: 'r2', name: 'user', label: 'User' },
+				role: { id: 'r2', key: 'user', label: 'User' },
 				status: 'pending',
 				isOwner: false,
 				config: {},

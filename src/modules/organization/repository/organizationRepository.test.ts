@@ -13,7 +13,7 @@ import {
 import { OrganizationRepository } from '../repository/OrganizationRepository'
 import {
 	TENANT_ROLE_TEMPLATES,
-	TENANT_OWNER_ROLE_NAME
+	TENANT_OWNER_ROLE_KEY
 } from '@/modules/role/entities/tenantRoleTemplates'
 
 describe('OrganizationRepository', () => {
@@ -165,7 +165,7 @@ describe('OrganizationRepository', () => {
 			expect.objectContaining({
 				data: expect.objectContaining({
 					organizationId: 'org-1',
-					name: TENANT_OWNER_ROLE_NAME,
+					key: TENANT_OWNER_ROLE_KEY,
 					active: true
 				})
 			})

@@ -28,7 +28,7 @@ export const roleListUseCaseRules: UseCaseRules = {
 			values: ['asc', 'desc'],
 			optional: true
 		},
-		name: {
+		key: {
 			type: 'string',
 			optional: true,
 			empty: false

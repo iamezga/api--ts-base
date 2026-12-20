@@ -22,7 +22,7 @@ export interface SessionContextUser {
 export interface SessionActiveMembership {
 	id: string
 	organization: OrganizationBasicInfo
-	role: Pick<Role, 'id' | 'name' | 'label'>
+	role: Pick<Role, 'id' | 'key' | 'label'>
 	// Optional for backward compatibility with session contexts written
 	// before membership status was tracked in the session snapshot.
 	status?: string

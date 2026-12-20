@@ -35,7 +35,7 @@ const makeJob = (
 				},
 				role: {
 					id: 'role-id',
-					name: 'admin',
+					key: 'admin',
 					label: 'Admin'
 				},
 				permissions: {},
@@ -116,7 +116,7 @@ describe('AuditGetUseCase', () => {
 						},
 						role: {
 							id: 'role-id',
-							name: 'admin',
+							key: 'admin',
 							label: 'Admin'
 						},
 						permissions: {

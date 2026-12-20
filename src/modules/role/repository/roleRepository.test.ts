@@ -32,7 +32,7 @@ describe('RoleRepository', () => {
 	const prismaRole = {
 		id: 'r1',
 		organizationId: 'org-1',
-		name: 'admin',
+		key: 'admin',
 		label: 'Administrator',
 		description: 'Full access',
 		active: true,
@@ -45,7 +45,7 @@ describe('RoleRepository', () => {
 	const domainRole: Role = {
 		id: 'r1',
 		organizationId: 'org-1',
-		name: 'admin',
+		key: 'admin',
 		label: 'Administrator',
 		description: 'Full access',
 		active: true,
@@ -114,13 +114,13 @@ describe('RoleRepository', () => {
 
 		const result = await repository.create({
 			organizationId: 'org-1',
-			name: 'admin',
+			key: 'admin',
 			label: 'Administrator'
 		})
 
 		expect(dbMock.role.create).toHaveBeenCalledWith({
 			data: expect.objectContaining({
-				name: 'admin',
+				key: 'admin',
 				label: 'Administrator',
 				organization: { connect: { id: 'org-1' } }
 			})
@@ -136,7 +136,7 @@ describe('RoleRepository', () => {
 
 		await repository.create({
 			organizationId: 'org-1',
-			name: 'admin',
+			key: 'admin',
 			label: 'Administrator',
 			permissionKeys: ['user.read']
 		})
@@ -157,7 +157,7 @@ describe('RoleRepository', () => {
 		await expect(
 			repository.create({
 				organizationId: 'org-1',
-				name: 'admin',
+				key: 'admin',
 				label: 'Administrator',
 				permissionKeys: ['missing.key']
 			})
@@ -261,7 +261,7 @@ describe('RoleRepository', () => {
 		const pagination: NormalizedPaginationInput = {
 			page: 1,
 			limit: 10,
-			sortBy: 'name',
+			sortBy: 'key',
 			sortOrder: 'asc',
 			skip: 0
 		}
@@ -269,21 +269,21 @@ describe('RoleRepository', () => {
 		dbMock.role.findMany.mockResolvedValue([prismaRole])
 
 		const result = await repository.findMany(
-			{ organizationId: 'org-1', name: 'adm', includeInactive: true },
+			{ organizationId: 'org-1', key: 'adm', includeInactive: true },
 			pagination
 		)
 
 		const where = {
 			deletedAt: null,
 			organizationId: 'org-1',
-			name: { contains: 'adm', mode: 'insensitive' }
+			key: { contains: 'adm', mode: 'insensitive' }
 		}
 		expect(dbMock.role.count).toHaveBeenCalledWith({ where })
 		expect(dbMock.role.findMany).toHaveBeenCalledWith({
 			where,
 			skip: 0,
 			take: 10,
-			orderBy: { name: 'asc' }
+			orderBy: { key: 'asc' }
 		})
 		expect(result.items).toHaveLength(1)
 	})
@@ -294,7 +294,7 @@ describe('RoleRepository', () => {
 
 		await repository.findMany(
 			{},
-			{ page: 1, limit: 10, sortBy: 'name', sortOrder: 'asc', skip: 0 }
+			{ page: 1, limit: 10, sortBy: 'key', sortOrder: 'asc', skip: 0 }
 		)
 
 		expect(dbMock.role.count).toHaveBeenCalledWith({
@@ -360,14 +360,14 @@ describe('RoleRepository', () => {
 		expect(result?.rolePermissions[0].config).toEqual({ limit: 5 })
 	})
 
-	it('should find a role by name within an organization', async () => {
+	it('should find a role by key within an organization', async () => {
 		dbMock.role.findFirst.mockResolvedValue(prismaRole)
 
-		const result = await repository.findByName('admin', 'org-1')
+		const result = await repository.findByKey('admin', 'org-1')
 
 		expect(dbMock.role.findFirst).toHaveBeenCalledWith({
 			where: {
-				name: 'admin',
+				key: 'admin',
 				organizationId: 'org-1',
 				deletedAt: null
 			}
@@ -449,11 +449,11 @@ describe('RoleRepository', () => {
 			organizationId: null
 		})
 
-		await repository.create({ name: 'global-role', label: 'Global' })
+		await repository.create({ key: 'global-role', label: 'Global' })
 
 		expect(dbMock.role.create).toHaveBeenCalledWith({
 			data: expect.objectContaining({
-				name: 'global-role',
+				key: 'global-role',
 				organization: undefined
 			})
 		})

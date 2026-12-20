@@ -9,7 +9,7 @@ import { Permission } from '../../permission/entities/Permission'
 export interface Role {
 	id: string
 	organizationId: string
-	name: string // Unique name within an organization (e.g., 'admin', 'viewer')
+	key: string // Unique machine key within an organization (e.g., 'admin', 'viewer'); immutable, never user input
 	label: string // Human-readable name for UI (e.g., 'Administrator')
 	description: string | null
 	active: boolean
@@ -26,7 +26,7 @@ export interface Role {
  */
 export interface RoleCreateInput {
 	organizationId?: string | null
-	name: string
+	key: string
 	label: string
 	description?: string | null
 	active?: boolean
@@ -40,7 +40,6 @@ export interface RoleCreateInput {
  */
 export interface RoleUpdateInput {
 	organizationId?: string | null
-	name?: string
 	label?: string
 	description?: string | null
 	active?: boolean

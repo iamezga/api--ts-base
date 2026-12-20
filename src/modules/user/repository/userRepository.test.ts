@@ -203,7 +203,7 @@ describe('UserRepository', () => {
 				name: 'Org',
 				timezone: 'UTC'
 			},
-			role: { id: 'r1', name: 'member', label: 'Member' },
+			role: { id: 'r1', key: 'member', label: 'Member' },
 			status: 'active',
 			isOwner: false,
 			config: {},

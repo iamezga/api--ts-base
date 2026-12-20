@@ -23,7 +23,7 @@ const membershipInclude = {
 		select: { id: true, name: true, timezone: true }
 	},
 	role: {
-		select: { id: true, name: true, label: true }
+		select: { id: true, key: true, label: true }
 	}
 } as const
 
@@ -46,7 +46,7 @@ export class MembershipRepository implements MembershipRepositoryInterface {
 		organization: { id: string; name: string; timezone: string }
 		role: {
 			id: string
-			name: string
+			key: string
 			label: string
 		}
 		status: string
@@ -68,7 +68,7 @@ export class MembershipRepository implements MembershipRepositoryInterface {
 			},
 			role: {
 				id: member.role.id,
-				name: member.role.name,
+				key: member.role.key,
 				label: member.role.label
 			},
 			status: member.status,

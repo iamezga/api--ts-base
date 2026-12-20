@@ -23,7 +23,7 @@ export class RoleMapper extends BaseMapper<PrismaRoleModel, Role> {
 		return {
 			id: prismaRole.id,
 			organizationId: prismaRole.organizationId,
-			name: prismaRole.name,
+			key: prismaRole.key,
 			label: prismaRole.label,
 			description: prismaRole.description,
 			active: prismaRole.active,

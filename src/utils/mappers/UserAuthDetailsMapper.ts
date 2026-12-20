@@ -51,7 +51,7 @@ export class UserAuthDetailsMapper extends BaseMapper<
 				},
 				role: {
 					id: m.role.id,
-					name: m.role.name,
+					key: m.role.key,
 					label: m.role.label
 				},
 				status: m.status,

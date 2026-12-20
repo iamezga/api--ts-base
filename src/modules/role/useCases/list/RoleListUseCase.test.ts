@@ -32,7 +32,7 @@ describe('RoleListUseCase', () => {
 					},
 					role: {
 						id: 'role-1',
-						name: 'admin',
+						key: 'admin',
 						label: 'Admin'
 					},
 					permissions: { 'role.list': {} }
@@ -83,10 +83,10 @@ describe('RoleListUseCase', () => {
 	it('passes optional filters to the repository', async () => {
 		roleRepo.findMany.mockResolvedValue(paginatedResult)
 
-		await new RoleListUseCase(makeContainer()).run(makeJob({ name: 'admin' }))
+		await new RoleListUseCase(makeContainer()).run(makeJob({ key: 'admin' }))
 
 		expect(roleRepo.findMany).toHaveBeenCalledWith(
-			expect.objectContaining({ name: 'admin' }),
+			expect.objectContaining({ key: 'admin' }),
 			expect.any(Object)
 		)
 	})

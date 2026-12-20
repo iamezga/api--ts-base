@@ -5,7 +5,7 @@ export interface Membership {
 	id: string
 	userId?: string
 	organization: OrganizationBasicInfo
-	role: Pick<Role, 'id' | 'name' | 'label'>
+	role: Pick<Role, 'id' | 'key' | 'label'>
 	status: string
 	isOwner: boolean
 	config: Record<string, unknown>

@@ -38,13 +38,13 @@ export interface RoleRepositoryInterface extends RepositoryInterface<
 	): Promise<RoleWithPermissions | null>
 
 	/**
-	 * Finds a role by its name within a specific organization.
+	 * Finds a role by its key within a specific organization.
 	 *
-	 * @param {string} name - The role name to search for
+	 * @param {string} key - The role key to search for
 	 * @param {string} organizationId - The organization ID for multi-tenant isolation
 	 * @returns {Promise<Role | null>} The role if found, null otherwise
 	 */
-	findByName(name: string, organizationId: string): Promise<Role | null>
+	findByKey(key: string, organizationId: string): Promise<Role | null>
 
 	/**
 	 * Assigns multiple permissions to a role.

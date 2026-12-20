@@ -6,6 +6,6 @@ export interface RoleListJobInterface extends JobInterface {
 		limit?: number
 		sortBy?: string
 		sortOrder?: 'asc' | 'desc'
-		name?: string
+		key?: string
 	}
 }
