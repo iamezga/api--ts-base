@@ -6,7 +6,10 @@ import { AuthLoginUseCase } from './AuthLoginUseCase'
 import { createRepositoryManagerMock } from '@/test-utils/mocks'
 
 describe('AuthLoginUseCase', () => {
-	const userRepo = { findUserAuthDetailsByEmail: vi.fn() }
+	const userRepo = {
+		findUserAuthDetailsByEmail: vi.fn(),
+		updateLastLogin: vi.fn()
+	}
 	const sessionRepo = { createSession: vi.fn() }
 	const membershipRepo = { getPermissions: vi.fn() }
 	const argon2 = { verify: vi.fn() }
@@ -435,6 +438,66 @@ describe('AuthLoginUseCase', () => {
 			httpOnly: true,
 			path: '/api/v1/auth'
 		})
+	})
+
+	it('should stamp lastLogin on the user and in the session context', async () => {
+		userRepo.findUserAuthDetailsByEmail.mockResolvedValueOnce({
+			id: 'u1',
+			email: 'user@mail.com',
+			passwordHash: 'hash',
+			deletedAt: null,
+			name: 'John',
+			surname: 'Doe',
+			status: 'active',
+			config: {},
+			memberships: [],
+			lastLogin: null,
+			createdAt: new Date(),
+			updatedAt: new Date()
+		})
+		argon2.verify.mockResolvedValueOnce(true)
+		const job = makeJob({ email: 'user@mail.com', password: '123' })
+		await new AuthLoginUseCase(makeContainer()).run(job)
+
+		expect(userRepo.updateLastLogin).toHaveBeenCalledWith(
+			'u1',
+			expect.any(Date)
+		)
+		const sessionContext = sessionRepo.createSession.mock.calls[0][2]
+		expect(sessionContext.user.lastLogin).toEqual(expect.any(Date))
+		expect(job.setUser).toHaveBeenCalledWith(
+			expect.objectContaining({ lastLogin: expect.any(Date) })
+		)
+	})
+
+	it('should not fail login when stamping lastLogin fails', async () => {
+		userRepo.findUserAuthDetailsByEmail.mockResolvedValueOnce({
+			id: 'u1',
+			email: 'user@mail.com',
+			passwordHash: 'hash',
+			deletedAt: null,
+			name: 'John',
+			surname: 'Doe',
+			status: 'active',
+			config: {},
+			memberships: [],
+			lastLogin: null,
+			createdAt: new Date(),
+			updatedAt: new Date()
+		})
+		argon2.verify.mockResolvedValueOnce(true)
+		userRepo.updateLastLogin.mockRejectedValueOnce(new Error('db down'))
+
+		const useCase = new AuthLoginUseCase(makeContainer())
+		const result = await useCase.run(
+			makeJob({ email: 'user@mail.com', password: '123' })
+		)
+
+		expect(result.data.token).toBe('token-jwt')
+		expect(logger.warn).toHaveBeenCalledWith(
+			expect.objectContaining({ userId: 'u1' }),
+			'Failed to record lastLogin after session creation'
+		)
 	})
 
 	it('should default config and memberships when user data omits them', async () => {

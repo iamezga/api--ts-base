@@ -46,6 +46,15 @@ export interface UserRepositoryInterface extends RepositoryInterface<
 	 */
 	findStatusById(id: string): Promise<UserStatus | null>
 
+	/**
+	 * Stamps the user's last successful authentication timestamp.
+	 * Called by the session-issuing flow; intended as best-effort telemetry.
+	 *
+	 * @param {string} id - The user ID
+	 * @param {Date} lastLoginAt - The authentication timestamp to record
+	 */
+	updateLastLogin(id: string, lastLoginAt: Date): Promise<void>
+
 	create(data: UserCreateInput, transaction?: TransactionContext): Promise<User>
 	// The union keeps this override assignable to RepositoryInterface.update,
 	// whose third parameter is the legacy `organizationId?: string` slot.

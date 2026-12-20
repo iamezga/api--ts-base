@@ -191,6 +191,18 @@ export class UserRepository implements UserRepositoryInterface {
 	}
 
 	/**
+	 * Stamps the user's last successful authentication timestamp.
+	 * @param id - The ID of the user.
+	 * @param lastLoginAt - The authentication timestamp to record.
+	 */
+	async updateLastLogin(id: string, lastLoginAt: Date): Promise<void> {
+		await this.db.user.update({
+			where: { id },
+			data: { lastLogin: lastLoginAt }
+		})
+	}
+
+	/**
 	 * Finds a user by email, retrieving essential authentication fields.
 	 * This is a convenience method optimized for authentication workflows.
 	 *

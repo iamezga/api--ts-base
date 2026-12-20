@@ -122,7 +122,7 @@ export class AuthLoginUseCase extends UseCase<AuthLoginJobInterface> {
 				surname: rawUserAuthDetails.surname,
 				status: rawUserAuthDetails.status,
 				config: rawUserAuthDetails.config || {},
-				lastLogin: rawUserAuthDetails.lastLogin
+				lastLogin: currentTime
 			},
 			memberships: rawUserAuthDetails.memberships || [],
 			activeMembership
@@ -161,6 +161,16 @@ export class AuthLoginUseCase extends UseCase<AuthLoginJobInterface> {
 				HttpStatusCode.INTERNAL_SERVER_ERROR
 			)
 		}
+		// Record the successful authentication. lastLogin is telemetry: a failed
+		// write must never break the login flow.
+		try {
+			await userRepository.updateLastLogin(rawUserAuthDetails.id, currentTime)
+		} catch (error) {
+			this.container.logger.warn(
+				{ err: error, userId: rawUserAuthDetails.id },
+				'Failed to record lastLogin after session creation'
+			)
+		}
 		const jwtPayload: JwtUserPayload = {
 			userId: rawUserAuthDetails.id,
 			sessionId
@@ -183,7 +193,7 @@ export class AuthLoginUseCase extends UseCase<AuthLoginJobInterface> {
 			surname: rawUserAuthDetails.surname,
 			status: rawUserAuthDetails.status,
 			config: rawUserAuthDetails.config || {},
-			lastLogin: rawUserAuthDetails.lastLogin,
+			lastLogin: currentTime,
 			createdAt: rawUserAuthDetails.createdAt,
 			updatedAt: rawUserAuthDetails.updatedAt,
 			deletedAt: rawUserAuthDetails.deletedAt,

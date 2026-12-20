@@ -483,6 +483,18 @@ describe('UserRepository', () => {
 		expect(result).toBeNull()
 	})
 
+	it('should stamp the last login timestamp', async () => {
+		const lastLoginAt = new Date('2026-12-20T12:00:00Z')
+		dbMock.user.update.mockResolvedValue({ id: '2' })
+
+		await repository.updateLastLogin('2', lastLoginAt)
+
+		expect(dbMock.user.update).toHaveBeenCalledWith({
+			where: { id: '2' },
+			data: { lastLogin: lastLoginAt }
+		})
+	})
+
 	it('should hard-delete a user by id', async () => {
 		dbMock.user.deleteMany.mockResolvedValue({ count: 1 })
 		const result = await repository.hardDelete('user-to-delete')
