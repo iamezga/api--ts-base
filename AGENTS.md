@@ -18,7 +18,7 @@ npm run typecheck              # Run type checking for both source and test file
 npm run build                  # Type-check src/ and compile to dist/
 npm run lint                   # ESLint (pre-push hook only runs lint, not tests or build)
 npm run format                 # Prettier (tabs, no semicolons, single quotes, no trailing commas)
-npx tsx prisma/seed.ts          # Seed database (loads .env itself; no npm script)
+npm run seed                    # Seed database (loads .env itself)
 
 # Docker (dev backing services: postgres, mongo, redis)
 docker compose up -d postgres mongo redis   # Start backing services
